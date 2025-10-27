@@ -223,93 +223,106 @@ namespace Mastery.Ability.Settings
 
         public void Window(Rect inRect)
         {
-            Listing_Standard options = new Listing_Standard();
+            Listing_Standard standard = new Listing_Standard();
 
-            options.Begin(inRect);
+            standard.Begin(inRect);
 
             if (LoadedModManager.RunningModsListForReading.Any(x => x.Name == "Vanilla Psycasts Expanded"))
             {
-                options.Label("Vanilla Expanded Psycasts");
+                standard.Label("Vanilla Expanded Psycasts");
 
-                options.CheckboxLabeled("Ability_Mastery_PsycastExp_Settings".Translate(), ref PsycastExp, "Ability_Mastery_PsycastExp_Description_Settings".Translate());
+                standard.CheckboxLabeled("Ability_Mastery_PsycastExp_Settings".Translate(), ref PsycastExp, "Ability_Mastery_PsycastExp_Description_Settings".Translate());
             }
 
-            options.CheckboxLabeled("Ability_Mastery_Settings".Translate(), ref Active, "Ability_Mastery_Description_Settings".Translate());
+            standard.CheckboxLabeled("Ability_Mastery_Settings".Translate(), ref Active, "Ability_Mastery_Description_Settings".Translate());
 
-            options.CheckboxLabeled("Ability_Mastery_Tab_Settings".Translate(), ref TabActive, "Ability_Mastery_Tab_Description_Settings".Translate());
+            standard.CheckboxLabeled("Ability_Mastery_Tab_Settings".Translate(), ref TabActive, "Ability_Mastery_Tab_Description_Settings".Translate());
 
-            search = options.TextEntryLabeled("Ability_Mastery_Searchbar_Settings".Translate(), search);
+            if (standard.ButtonText("Ability_Mastery_Enable_All_Settings".Translate()))
+            {
+                foreach (var config_key in Configs.Keys)
+                {
+                    Configs[config_key].IsEnabled = true;
+                }
+            }
 
-            options.End();
+            if (standard.ButtonText("Ability_Mastery_Disable_All_Settings".Translate()))
+            {
+                foreach (var config_key in Configs.Keys)
+                {
+                    Configs[config_key].IsEnabled = false;
+                }
+            }
+
+            standard.GapLine(30);
+
+            search = standard.TextEntryLabeled("Ability_Mastery_Searchbar_Settings".Translate(), search);
+
+            standard.End();
 
             #region List View
 
-            var outRect = new Rect(inRect.x, inRect.y + options.CurHeight, inRect.width, inRect.height - options.CurHeight); //outRect is where the entire ScrollView is.
+            var outRect = new Rect(inRect.x, inRect.y + standard.CurHeight, inRect.width, inRect.height - standard.CurHeight); //outRect is where the entire ScrollView is.
             var viewRect = new Rect(inRect.x, inRect.y, inRect.width - UIUtility.mediumUISpacing, 0); //inRect is where the contents of the ScrollView is.
 
             foreach (var isCollapsedKey in isCollapsed.Keys) //Calculate List Height.
             {
                 if (cachedNames[isCollapsedKey].IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0)
                 {
-                    viewRect.height += Text.CalcHeight(cachedNames[isCollapsedKey], options.ColumnWidth);
+                    viewRect.height += Text.CalcHeight(cachedNames[isCollapsedKey], standard.ColumnWidth);
 
                     if (isCollapsed[isCollapsedKey] == false)
                     {
                         viewRect.height += UIUtility.smallUISpacing;
 
-                        if (isCollapsedKey != baseExtensionName)
-                        {
-                            viewRect.height += Text.CalcHeight("Ability_Mastery_IsIgnored_Settings".Translate(), options.ColumnWidth);
-                        }
-
                         viewRect.height += (UtilityCurve.UIHeight + UIUtility.smallUISpacing) * 9;
 
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_TitleCurve_Settings".Translate(), options.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_ExpCurve_Settings".Translate(), options.ColumnWidth);
+                        viewRect.height += Text.CalcHeight("Ability_Mastery_TitleCurve_Settings".Translate(), standard.ColumnWidth);
+                        viewRect.height += Text.CalcHeight("Ability_Mastery_ExpCurve_Settings".Translate(),     standard.ColumnWidth);
 
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_RangeCurve_Settings".Translate(), options.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_RangeType_Settings".Translate(), options.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_RadiusCurve_Settings".Translate(), options.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_RadiusType_Settings".Translate(), options.ColumnWidth);
+                        viewRect.height += Text.CalcHeight("Ability_Mastery_RangeCurve_Settings".Translate(), standard.ColumnWidth);
+                        viewRect.height += Text.CalcHeight("Ability_Mastery_RangeType_Settings".Translate(), standard.ColumnWidth);
+                        viewRect.height += Text.CalcHeight("Ability_Mastery_RadiusCurve_Settings".Translate(), standard.ColumnWidth);
+                        viewRect.height += Text.CalcHeight("Ability_Mastery_RadiusType_Settings".Translate(), standard.ColumnWidth);
 
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_CastTimeCurve_Settings".Translate(), options.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_CastTimeType_Settings".Translate(), options.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_CooldownCurve_Settings".Translate(), options.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_CooldownType_Settings".Translate(), options.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_DurationCurve_Settings".Translate(), options.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_DurationType_Settings".Translate(), options.ColumnWidth);
+                        viewRect.height += Text.CalcHeight("Ability_Mastery_CastTimeCurve_Settings".Translate(), standard.ColumnWidth);
+                        viewRect.height += Text.CalcHeight("Ability_Mastery_CastTimeType_Settings".Translate(), standard.ColumnWidth);
+                        viewRect.height += Text.CalcHeight("Ability_Mastery_CooldownCurve_Settings".Translate(), standard.ColumnWidth);
+                        viewRect.height += Text.CalcHeight("Ability_Mastery_CooldownType_Settings".Translate(), standard.ColumnWidth);
+                        viewRect.height += Text.CalcHeight("Ability_Mastery_DurationCurve_Settings".Translate(), standard.ColumnWidth);
+                        viewRect.height += Text.CalcHeight("Ability_Mastery_DurationType_Settings".Translate(), standard.ColumnWidth);
 
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_PsyfocusCurve_Settings".Translate(), options.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_PsyfocusType_Settings".Translate(), options.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_EntropyCurve_Settings".Translate(), options.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_EntropyType_Settings".Translate(), options.ColumnWidth);
+                        viewRect.height += Text.CalcHeight("Ability_Mastery_PsyfocusCurve_Settings".Translate(), standard.ColumnWidth);
+                        viewRect.height += Text.CalcHeight("Ability_Mastery_PsyfocusType_Settings".Translate(), standard.ColumnWidth);
+                        viewRect.height += Text.CalcHeight("Ability_Mastery_EntropyCurve_Settings".Translate(), standard.ColumnWidth);
+                        viewRect.height += Text.CalcHeight("Ability_Mastery_EntropyType_Settings".Translate(), standard.ColumnWidth);
                     }
 
                     if (isCollapsedKey != baseExtensionName)
                     {
-                        viewRect.height += UIUtility.mediumUISpacing + Text.CalcHeight("Ability_Mastery_Override_Settings".Translate(), options.ColumnWidth) + UIUtility.smallUISpacing;
+                        viewRect.height += UIUtility.mediumUISpacing + Text.CalcHeight("Ability_Mastery_Override_Settings".Translate(), standard.ColumnWidth) + UIUtility.smallUISpacing;
                     }
                 }
             }
 
             Widgets.BeginScrollView(outRect, ref scrollPos, viewRect, true);
 
-            options.Begin(viewRect);
+            standard.Begin(viewRect);
 
             if (baseExtensionName.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0)
             {
-                MasteryItem(options, baseExtensionName);
+                MasteryItem(standard, baseExtensionName);
             }
 
             foreach (var key in Configs.Keys) //Create List.
             {
                 if (isCollapsed.ContainsKey(key) == true && cachedNames[key].IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0)
                 {
-                    MasteryItem(options, key);
+                    MasteryItem(standard, key);
                 }
             }
 
-            options.End();
+            standard.End();
 
             Widgets.EndScrollView();
 
@@ -318,13 +331,19 @@ namespace Mastery.Ability.Settings
 
         public void MasteryItem(Listing_Standard standard, string key)
         {
+            bool foldoutIsCollapsed = isCollapsed[key];
+
             if (key != baseExtensionName)
             {
                 standard.GapLine(UIUtility.mediumUISpacing);
+
+                UIUtility.Foldout_Checkbox(standard, cachedNames[key], "", ref foldoutIsCollapsed, ref Configs[key].IsEnabled);
+            }
+            else
+            {
+                UIUtility.Foldout(standard, cachedNames[key], ref foldoutIsCollapsed);
             }
 
-            bool foldoutIsCollapsed = isCollapsed[key];
-            UIUtility.Foldout(standard, cachedNames[key], ref foldoutIsCollapsed);
             isCollapsed[key] = foldoutIsCollapsed;
 
             standard.verticalSpacing = UIUtility.smallUISpacing;
@@ -349,11 +368,6 @@ namespace Mastery.Ability.Settings
                 var masteryConfig = (key == baseExtensionName ? ExtensionBase : GetConfig(key));
 
                 var active = key != baseExtensionName && Configs[key].Override;
-
-                if (key != baseExtensionName)
-                {
-                    standard.CheckboxLabeled("Ability_Mastery_IsIgnored_Settings".Translate(), ref masteryConfig.isIgnored);
-                }
 
                 var options = new List<string>
                 {

@@ -12,10 +12,12 @@
 	<Ability_Mastery_Tab_Settings>Tab Enabled</Ability_Mastery_Tab_Settings>
 	<Ability_Mastery_Tab_Description_Settings>Do Abilities Have A Tab For Mastery?</Ability_Mastery_Tab_Description_Settings>
 	
+	<Ability_Mastery_Enable_All_Settings>Enable All Abilities</Ability_Mastery_Enable_All_Settings>
+	<Ability_Mastery_Disable_All_Settings>Disable All Abilities</Ability_Mastery_Disable_All_Settings>
+	
 	<Ability_Mastery_Searchbar_Settings>Searchbar</Ability_Mastery_Searchbar_Settings>
 	
 	<Ability_Mastery_Override_Settings>Override</Ability_Mastery_Override_Settings>
-	<Ability_Mastery_IsIgnored_Settings>Is Ignored</Ability_Mastery_IsIgnored_Settings>
 	
 	<Ability_Mastery_TitleCurve_Settings>Title</Ability_Mastery_TitleCurve_Settings>
 	<Ability_Mastery_ExpCurve_Settings>Exp</Ability_Mastery_ExpCurve_Settings>
