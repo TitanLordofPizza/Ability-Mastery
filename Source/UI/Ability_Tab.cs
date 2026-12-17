@@ -17,24 +17,23 @@ namespace Mastery.Ability.UI
 
         public void FillTab(Rect inRect, Pawn pawn)
         {
-            if (Abilities_Settings.Instance.ActiveOnThing(pawn, out Ability_Mastery_Comp comp) == true)
+            if (!Abilities_Settings.Instance.ActiveOnThing(pawn, out Ability_Mastery_Comp comp)) return;
+
+            var standard = new Listing_Standard();
+
+            standard.Begin(inRect);
+
+            standard.Gap(UIUtility.tinyUISpacing);
+
+            var labelCapWidth = Text.CalcSize(comp.Entries.Keys.OrderByDescending(key => Abilities_Settings.Instance.GetLabelCap(key).Length).FirstOrDefault()).x;
+
+            foreach (var entryKey in comp.Entries.Keys)
             {
-                var standard = new Listing_Standard();
-
-                standard.Begin(inRect);
-
+                UIUtility.LevelInfo(standard, entryKey, comp, labelCapWidth);
                 standard.Gap(UIUtility.tinyUISpacing);
-
-                var labelCapWidth = Text.CalcSize(comp.Entries.Keys.OrderByDescending(key => Abilities_Settings.Instance.GetLabelCap(key).Length).FirstOrDefault()).x;
-
-                foreach (var entryKey in comp.Entries.Keys)
-                {
-                    UIUtility.LevelInfo(standard, entryKey, comp, labelCapWidth);
-                    standard.Gap(UIUtility.tinyUISpacing);
-                }
-
-                standard.End();
             }
+
+            standard.End();
         }
     }
 }

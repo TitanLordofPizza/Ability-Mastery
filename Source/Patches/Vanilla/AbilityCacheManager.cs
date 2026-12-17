@@ -29,13 +29,10 @@ namespace Mastery.Ability.Patches.Vanilla
                 }
             };
 
-            if (def.verbProperties.minRange != 0)
-                Abilities[def.defName].verbs["minRange"] = def.verbProperties.minRange;
-            if (def.verbProperties.range != 0)
-                Abilities[def.defName].verbs["range"] = def.verbProperties.range;
+            if (def.verbProperties.minRange != 0) Abilities[def.defName].verbs["minRange"] = def.verbProperties.minRange;
+            if (def.verbProperties.range != 0) Abilities[def.defName].verbs["range"] = def.verbProperties.range;
 
-            if (def.verbProperties.warmupTime != 0)
-                Abilities[def.defName].verbs["warmupTime"] = def.verbProperties.warmupTime;
+            if (def.verbProperties.warmupTime != 0) Abilities[def.defName].verbs["warmupTime"] = def.verbProperties.warmupTime;
 
             if (def.comps != null)
             {

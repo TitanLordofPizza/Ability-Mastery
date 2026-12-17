@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36203.30
+# Visual Studio Version 18
+VisualStudioVersion = 18.11.12328.437 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ability Mastery", "Ability Mastery.csproj", "{4EA98F6E-AD01-4A01-8347-A21248AB7545}"
 EndProject
@@ -9,12 +9,15 @@ Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		1.5|Any CPU = 1.5|Any CPU
 		1.6|Any CPU = 1.6|Any CPU
+		1.7|Any CPU = 1.7|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{4EA98F6E-AD01-4A01-8347-A21248AB7545}.1.5|Any CPU.ActiveCfg = 1.5|Any CPU
 		{4EA98F6E-AD01-4A01-8347-A21248AB7545}.1.5|Any CPU.Build.0 = 1.5|Any CPU
 		{4EA98F6E-AD01-4A01-8347-A21248AB7545}.1.6|Any CPU.ActiveCfg = 1.6|Any CPU
 		{4EA98F6E-AD01-4A01-8347-A21248AB7545}.1.6|Any CPU.Build.0 = 1.6|Any CPU
+		{4EA98F6E-AD01-4A01-8347-A21248AB7545}.1.7|Any CPU.ActiveCfg = 1.7|Any CPU
+		{4EA98F6E-AD01-4A01-8347-A21248AB7545}.1.7|Any CPU.Build.0 = 1.7|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

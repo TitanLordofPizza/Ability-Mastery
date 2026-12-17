@@ -68,7 +68,7 @@ namespace Mastery.Ability.Data
             target.entropyType = entropyType;
         }
 
-        public Ability_Mastery_Extension Duplicate()
+        public new Ability_Mastery_Extension Duplicate()
         {
             var duplicate = new Ability_Mastery_Extension();
 

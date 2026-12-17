@@ -267,41 +267,40 @@ namespace Mastery.Ability.Settings
 
             foreach (var isCollapsedKey in isCollapsed.Keys) //Calculate List Height.
             {
-                if (cachedNames[isCollapsedKey].IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0)
+                if (cachedNames[isCollapsedKey].IndexOf(search, StringComparison.OrdinalIgnoreCase) < 0) continue;
+
+                viewRect.height += Text.CalcHeight(cachedNames[isCollapsedKey], standard.ColumnWidth);
+
+                if (isCollapsed[isCollapsedKey] == false)
                 {
-                    viewRect.height += Text.CalcHeight(cachedNames[isCollapsedKey], standard.ColumnWidth);
+                    viewRect.height += UIUtility.smallUISpacing;
 
-                    if (isCollapsed[isCollapsedKey] == false)
-                    {
-                        viewRect.height += UIUtility.smallUISpacing;
+                    viewRect.height += (UtilityCurve.UIHeight + UIUtility.smallUISpacing) * 9;
 
-                        viewRect.height += (UtilityCurve.UIHeight + UIUtility.smallUISpacing) * 9;
+                    viewRect.height += Text.CalcHeight("Ability_Mastery_TitleCurve_Settings".Translate(), standard.ColumnWidth);
+                    viewRect.height += Text.CalcHeight("Ability_Mastery_ExpCurve_Settings".Translate(), standard.ColumnWidth);
 
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_TitleCurve_Settings".Translate(), standard.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_ExpCurve_Settings".Translate(),     standard.ColumnWidth);
+                    viewRect.height += Text.CalcHeight("Ability_Mastery_RangeCurve_Settings".Translate(), standard.ColumnWidth);
+                    viewRect.height += Text.CalcHeight("Ability_Mastery_RangeType_Settings".Translate(), standard.ColumnWidth);
+                    viewRect.height += Text.CalcHeight("Ability_Mastery_RadiusCurve_Settings".Translate(), standard.ColumnWidth);
+                    viewRect.height += Text.CalcHeight("Ability_Mastery_RadiusType_Settings".Translate(), standard.ColumnWidth);
 
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_RangeCurve_Settings".Translate(), standard.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_RangeType_Settings".Translate(), standard.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_RadiusCurve_Settings".Translate(), standard.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_RadiusType_Settings".Translate(), standard.ColumnWidth);
+                    viewRect.height += Text.CalcHeight("Ability_Mastery_CastTimeCurve_Settings".Translate(), standard.ColumnWidth);
+                    viewRect.height += Text.CalcHeight("Ability_Mastery_CastTimeType_Settings".Translate(), standard.ColumnWidth);
+                    viewRect.height += Text.CalcHeight("Ability_Mastery_CooldownCurve_Settings".Translate(), standard.ColumnWidth);
+                    viewRect.height += Text.CalcHeight("Ability_Mastery_CooldownType_Settings".Translate(), standard.ColumnWidth);
+                    viewRect.height += Text.CalcHeight("Ability_Mastery_DurationCurve_Settings".Translate(), standard.ColumnWidth);
+                    viewRect.height += Text.CalcHeight("Ability_Mastery_DurationType_Settings".Translate(), standard.ColumnWidth);
 
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_CastTimeCurve_Settings".Translate(), standard.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_CastTimeType_Settings".Translate(), standard.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_CooldownCurve_Settings".Translate(), standard.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_CooldownType_Settings".Translate(), standard.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_DurationCurve_Settings".Translate(), standard.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_DurationType_Settings".Translate(), standard.ColumnWidth);
+                    viewRect.height += Text.CalcHeight("Ability_Mastery_PsyfocusCurve_Settings".Translate(), standard.ColumnWidth);
+                    viewRect.height += Text.CalcHeight("Ability_Mastery_PsyfocusType_Settings".Translate(), standard.ColumnWidth);
+                    viewRect.height += Text.CalcHeight("Ability_Mastery_EntropyCurve_Settings".Translate(), standard.ColumnWidth);
+                    viewRect.height += Text.CalcHeight("Ability_Mastery_EntropyType_Settings".Translate(), standard.ColumnWidth);
+                }
 
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_PsyfocusCurve_Settings".Translate(), standard.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_PsyfocusType_Settings".Translate(), standard.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_EntropyCurve_Settings".Translate(), standard.ColumnWidth);
-                        viewRect.height += Text.CalcHeight("Ability_Mastery_EntropyType_Settings".Translate(), standard.ColumnWidth);
-                    }
-
-                    if (isCollapsedKey != baseExtensionName)
-                    {
-                        viewRect.height += UIUtility.mediumUISpacing + Text.CalcHeight("Ability_Mastery_Override_Settings".Translate(), standard.ColumnWidth) + UIUtility.smallUISpacing;
-                    }
+                if (isCollapsedKey != baseExtensionName)
+                {
+                    viewRect.height += UIUtility.mediumUISpacing + Text.CalcHeight("Ability_Mastery_Override_Settings".Translate(), standard.ColumnWidth) + UIUtility.smallUISpacing;
                 }
             }
 
@@ -363,86 +362,85 @@ namespace Mastery.Ability.Settings
                 }
             }
 
-            if (isCollapsed[key] == false)
+            if (isCollapsed[key]) return;
+
+            var masteryConfig = (key == baseExtensionName ? ExtensionBase : GetConfig(key));
+
+            var active = key != baseExtensionName && Configs[key].Override;
+
+            var options = new List<string>
             {
-                var masteryConfig = (key == baseExtensionName ? ExtensionBase : GetConfig(key));
+                "Mastery_Core_Additive".Translate(),
+                "Mastery_Core_Subtractive".Translate(),
+                "Mastery_Core_Multiplicative".Translate(),
+                "Mastery_Core_Divisive".Translate()
+            };
 
-                var active = key != baseExtensionName && Configs[key].Override;
+            masteryConfig.TitleCurve.Editor(standard, "Ability_Mastery_TitleCurve_Settings".Translate(), active: active);
+            masteryConfig.ExpCurve.Editor(standard, "Ability_Mastery_ExpCurve_Settings".Translate(), active: active);
 
-                var options = new List<string>
+            masteryConfig.rangeCurve.Editor(standard, "Ability_Mastery_RangeCurve_Settings".Translate(), active: active);
+            UIUtility.Dropdown(standard, "Ability_Mastery_RangeType_Settings".Translate(), (int)masteryConfig.rangeType, options, selected =>
+            {
+                if (active == true)
                 {
-                    "Mastery_Core_Additive".Translate(),
-                    "Mastery_Core_Subtractive".Translate(),
-                    "Mastery_Core_Multiplicative".Translate(),
-                    "Mastery_Core_Divisive".Translate()
-                };
+                    masteryConfig.rangeType = (OperationType)selected;
+                }
+            });
 
-                masteryConfig.TitleCurve.Editor(standard, "Ability_Mastery_TitleCurve_Settings".Translate(), active: active);
-                masteryConfig.ExpCurve.Editor(standard, "Ability_Mastery_ExpCurve_Settings".Translate(), active: active);
-
-                masteryConfig.rangeCurve.Editor(standard, "Ability_Mastery_RangeCurve_Settings".Translate(), active: active);
-                UIUtility.Dropdown(standard, "Ability_Mastery_RangeType_Settings".Translate(), (int)masteryConfig.rangeType, options, selected =>
+            masteryConfig.radiusCurve.Editor(standard, "Ability_Mastery_RadiusCurve_Settings".Translate(), active: active);
+            UIUtility.Dropdown(standard, "Ability_Mastery_RadiusType_Settings".Translate(), (int)masteryConfig.radiusType, options, selected =>
+            {
+                if (active == true)
                 {
-                    if (active == true)
-                    {
-                        masteryConfig.rangeType = (OperationType)selected;
-                    }
-                });
+                    masteryConfig.radiusType = (OperationType)selected;
+                }
+            });
 
-                masteryConfig.radiusCurve.Editor(standard, "Ability_Mastery_RadiusCurve_Settings".Translate(), active: active);
-                UIUtility.Dropdown(standard, "Ability_Mastery_RadiusType_Settings".Translate(), (int)masteryConfig.radiusType, options, selected =>
+            masteryConfig.castTimeCurve.Editor(standard, "Ability_Mastery_CastTimeCurve_Settings".Translate(), active: active);
+            UIUtility.Dropdown(standard, "Ability_Mastery_CastTimeType_Settings".Translate(), (int)masteryConfig.castTimeType, options, selected =>
+            {
+                if (active == true)
                 {
-                    if (active == true)
-                    {
-                        masteryConfig.radiusType = (OperationType)selected;
-                    }
-                });
+                    masteryConfig.castTimeType = (OperationType)selected;
+                }
+            });
 
-                masteryConfig.castTimeCurve.Editor(standard, "Ability_Mastery_CastTimeCurve_Settings".Translate(), active: active);
-                UIUtility.Dropdown(standard, "Ability_Mastery_CastTimeType_Settings".Translate(), (int)masteryConfig.castTimeType, options, selected =>
+            masteryConfig.cooldownCurve.Editor(standard, "Ability_Mastery_CooldownCurve_Settings".Translate(), active: active);
+            UIUtility.Dropdown(standard, "Ability_Mastery_CooldownType_Settings".Translate(), (int)masteryConfig.cooldownType, options, selected =>
+            {
+                if (active == true)
                 {
-                    if (active == true)
-                    {
-                        masteryConfig.castTimeType = (OperationType)selected;
-                    }
-                });
+                    masteryConfig.cooldownType = (OperationType)selected;
+                }
+            });
 
-                masteryConfig.cooldownCurve.Editor(standard, "Ability_Mastery_CooldownCurve_Settings".Translate(), active: active);
-                UIUtility.Dropdown(standard, "Ability_Mastery_CooldownType_Settings".Translate(), (int)masteryConfig.cooldownType, options, selected =>
+            masteryConfig.durationCurve.Editor(standard, "Ability_Mastery_DurationCurve_Settings".Translate(), active: active);
+            UIUtility.Dropdown(standard, "Ability_Mastery_DurationType_Settings".Translate(), (int)masteryConfig.durationType, options, selected =>
+            {
+                if (active == true)
                 {
-                    if (active == true)
-                    {
-                        masteryConfig.cooldownType = (OperationType)selected;
-                    }
-                });
+                    masteryConfig.durationType = (OperationType)selected;
+                }
+            });
 
-                masteryConfig.durationCurve.Editor(standard, "Ability_Mastery_DurationCurve_Settings".Translate(), active: active);
-                UIUtility.Dropdown(standard, "Ability_Mastery_DurationType_Settings".Translate(), (int)masteryConfig.durationType, options, selected =>
+            masteryConfig.psyfocusCurve.Editor(standard, "Ability_Mastery_PsyfocusCurve_Settings".Translate(), active: active);
+            UIUtility.Dropdown(standard, "Ability_Mastery_PsyfocusType_Settings".Translate(), (int)masteryConfig.psyfocusType, options, selected =>
+            {
+                if (active == true)
                 {
-                    if (active == true)
-                    {
-                        masteryConfig.durationType = (OperationType)selected;
-                    }
-                });
+                    masteryConfig.psyfocusType = (OperationType)selected;
+                }
+            });
 
-                masteryConfig.psyfocusCurve.Editor(standard, "Ability_Mastery_PsyfocusCurve_Settings".Translate(), active: active);
-                UIUtility.Dropdown(standard, "Ability_Mastery_PsyfocusType_Settings".Translate(), (int)masteryConfig.psyfocusType, options, selected =>
+            masteryConfig.entropyCurve.Editor(standard, "Ability_Mastery_EntropyCurve_Settings".Translate(), active: active);
+            UIUtility.Dropdown(standard, "Ability_Mastery_EntropyType_Settings".Translate(), (int)masteryConfig.entropyType, options, selected =>
+            {
+                if (active == true)
                 {
-                    if (active == true)
-                    {
-                        masteryConfig.psyfocusType = (OperationType)selected;
-                    }
-                });
-
-                masteryConfig.entropyCurve.Editor(standard, "Ability_Mastery_EntropyCurve_Settings".Translate(), active: active);
-                UIUtility.Dropdown(standard, "Ability_Mastery_EntropyType_Settings".Translate(), (int)masteryConfig.entropyType, options, selected =>
-                {
-                    if (active == true)
-                    {
-                        masteryConfig.entropyType = (OperationType)selected;
-                    }
-                });
-            }
+                    masteryConfig.entropyType = (OperationType)selected;
+                }
+            });
         }
 
         #endregion
@@ -453,11 +451,9 @@ namespace Mastery.Ability.Settings
 
             Instance = this;
 
-            if (isCollapsed == null)
-                isCollapsed = new Dictionary<string, bool>();
+            if (isCollapsed == null) isCollapsed = new Dictionary<string, bool>();
 
-            if (cachedNames == null)
-                cachedNames = new Dictionary<string, string>();
+            if (cachedNames == null) cachedNames = new Dictionary<string, string>();
 
             isCollapsed.Add(baseExtensionName, true);
             cachedNames.Add(baseExtensionName, baseExtensionName);

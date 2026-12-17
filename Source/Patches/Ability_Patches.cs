@@ -134,7 +134,7 @@ namespace Mastery.Ability.Patches
             {
                 if (actionType == "Ability" && __result.Contains(Abilities_Settings.Instance.LevelKey) == false) //Does it already have a ActionExtension?
                 {
-                    if (Abilities_Settings.Instance.ActiveOnThing(__instance.parent, out Ability_Mastery_Comp comp) == true) //Is Mastery enabled?
+                    if (Abilities_Settings.Instance.ActiveOnThing(__instance.parent, out Ability_Mastery_Comp comp) == true) //Is Mastery Enabled?
                     {
                         comp.ActionEvent(def, Abilities_Settings.Instance.ActionBase, states);
                     }
